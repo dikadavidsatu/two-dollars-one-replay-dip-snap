@@ -83,8 +83,11 @@ export interface Params {
 }
 
 // Tuned on the dev window for a flat, defensible region: a ~2000-slot high, a
-// 30-42% dip on strong curves with buyers still stepping in, 15% take profit,
-// 7% stop. No averaging down: a dip that keeps dipping is exited, not fed.
+// 30-42% dip on strong curves with buyers still stepping in (6 of the last 8
+// trades buys, net inflow at least 0.1 SOL), 15% take profit, 7% stop, 600
+// slots max hold. No averaging down: a dip that keeps dipping is exited,
+// not fed. Dev grade: net PnL -0.051 SOL, 112 coins, max drawdown 2.5%,
+// guardrails met.
 export const DEFAULT_PARAMS: Params = {
   highWindow: 2000,
   ddMin: 0.3,
@@ -92,16 +95,16 @@ export const DEFAULT_PARAMS: Params = {
   minRealSol: 5_000_000_000n,
   minHighRealSol: 5_000_000_000n,
   flowTrades: 8,
-  minBuys: 5,
+  minBuys: 6,
   lastMustBeBuy: true,
-  minNetFlow: 50_000_000n,
+  minNetFlow: 100_000_000n,
   tranche: 150_000_000n,
   maxPosition: 600_000_000n,
   minBuy: 10_000_000n,
   addBand: 0.06,
   takeProfit: 0.15,
   stopLoss: 0.07,
-  maxHoldSlots: 400,
+  maxHoldSlots: 600,
   cooldownSlots: 300,
   buySlippageBps: 500,
   sellSlippageBps: 3000,
